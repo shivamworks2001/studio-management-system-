@@ -108,3 +108,8 @@ See `ARCHITECTURE.md` for the phased roadmap. Do not treat the existence of a mo
 
 The platform login validates the super-admin role before issuing a session. Studio registration never grants platform administration. The seeded local platform account is admin@studioflow.test, using the configured SEED_PASSWORD.
 
+
+## Supabase database
+
+See [SUPABASE.md](SUPABASE.md) for database-only connection setup, separate runtime/migration URLs, Data API protection and migration instructions.
+
