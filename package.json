@@ -1,0 +1,60 @@
+{
+  "name": "studioflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "prisma generate && next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "test:integration": "tsx --env-file=.env --test tests/integration/*.test.ts",
+    "notifications": "tsx --env-file=.env scripts/notifications.ts",
+    "storage:dev": "node scripts/storage-dev.cjs",
+    "storage:setup": "tsx --env-file=.env scripts/setup-storage.ts",
+    "format": "prettier --write src prisma/seed.ts scripts tests",
+    "test:e2e": "tsx --env-file=.env --test tests/e2e/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@hookform/resolvers": "^7.0.12",
+    "@prisma/client": "^6.19.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "bcryptjs": "^3.0.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.0",
+    "recharts": "^3.11.3",
+    "sharp": "^0.35.6",
+    "sonner": "^2.0.0",
+    "tailwind-merge": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "^3.10.2",
+    "prisma": "^6.19.0",
+    "s3rver": "^3.7.1",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "deepmerge-ts": "^8.0.0"
+  }
+}
